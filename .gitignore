@@ -31,6 +31,7 @@ yarn-error.*
 *.pem
 
 # local env files
+.env
 .env*.local
 
 # typescript
@@ -39,3 +40,18 @@ yarn-error.*
 # generated native folders
 /ios
 /android
+
+# test coverage
+coverage
+
+# logs
+*.log
+
+# editor
+*.sw?
+.vscode/*
+!.vscode/settings.json
+.idea
+
+# local scratch
+.tmp/

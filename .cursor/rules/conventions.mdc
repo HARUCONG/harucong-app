@@ -1,0 +1,36 @@
+---
+description: 하루콩 앱의 레이어, 파일명, 커밋 메시지 규칙
+alwaysApply: true
+---
+
+# 하루콩 코드 컨벤션
+
+## 레이어
+
+의존 방향은 위에서 아래만 허용한다.
+
+```
+app → widgets → features → entities → shared
+```
+
+- `src/app`: Expo Router 화면 조립과 루트 Provider. 비즈니스 로직을 두껍게 두지 않는다.
+- `src/widgets`: 여러 화면이 공유하는 큰 UI 블록.
+- `src/features/<slice>`: 사용자 시나리오. `ui` / `api` / `model` / `hooks`, 공개 API는 `index.ts`.
+- `src/entities`: 화면 간 공유 도메인 모델.
+- `src/shared`: 도메인에 묶이지 않는 공용 코드.
+- `app`과 `widgets`는 `@/features/<name>`만 import한다. feature 내부를 직접 가져오지 않는다.
+
+## 스타일
+
+- 파일명은 kebab-case. 라우트 파일(`src/app`)은 Expo Router 규칙을 따른다.
+- Prettier: 세미콜론 없음, double quote, printWidth 80.
+- import는 perfectionist 알파벳 순.
+
+## 커밋
+
+`commitlint-config-gitmoji` 형식: `<gitmoji> <type>: <subject>`
+
+예: `✨ feat: 홈 화면 인사말 추가`
+
+허용 type: `feat`, `fix`, `refactor`, `chore`, `docs`, `test`, `style`, `build`, `ci`, `perf`, `revert`, `wip`.
+subject 끝의 `.` 는 금지. header는 100자 이하.

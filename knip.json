@@ -1,0 +1,15 @@
+{
+  "$schema": "https://unpkg.com/knip@5/schema.json",
+  "entry": ["src/app/**/*.{ts,tsx}!"],
+  "project": ["src/**/*.{ts,tsx}", "scripts/**/*.{js,mjs,ts}"],
+  "ignoreDependencies": [
+    "@expo/metro-runtime",
+    "expo-constants",
+    "expo-linking",
+    "expo-system-ui",
+    "react-dom",
+    "react-native-screens",
+    "react-native-web"
+  ],
+  "include": ["files", "dependencies", "unlisted", "binaries", "duplicates"]
+}
